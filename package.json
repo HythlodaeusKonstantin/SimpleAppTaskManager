@@ -1,0 +1,10 @@
+{
+  "name": "testapp-root",
+  "private": true,
+  "scripts": {
+    "e2e:install": "npm --prefix tests install --no-audit --no-fund && npm --prefix tests run install:browsers",
+    "e2e": "npm --prefix tests test",
+    "e2e:ui": "npm --prefix tests run test:ui",
+    "e2e:headed": "npm --prefix tests run test:headed"
+  }
+} 

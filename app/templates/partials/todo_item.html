@@ -1,0 +1,13 @@
+<li class="todo-item" id="todo-{{ todo.id }}">
+  <label class="todo-row">
+    <input type="checkbox" {% if todo.completed %}checked{% endif %}
+           hx-patch="/todos/{{ todo.id }}/toggle"
+           hx-target="#todo-{{ todo.id }}"
+           hx-swap="outerHTML">
+    <span class="title {% if todo.completed %}completed{% endif %}">{{ todo.title }}</span>
+  </label>
+  <div class="actions">
+    <button class="secondary" hx-get="/todos/{{ todo.id }}/edit" hx-target="#todo-{{ todo.id }}" hx-swap="outerHTML">Редактировать</button>
+    <button class="contrast" hx-delete="/todos/{{ todo.id }}" hx-target="#todo-{{ todo.id }}" hx-swap="outerHTML">Удалить</button>
+  </div>
+</li> 

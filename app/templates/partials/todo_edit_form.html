@@ -1,0 +1,9 @@
+<li class="todo-item" id="todo-{{ todo.id }}">
+  <form class="grid" hx-post="/todos/{{ todo.id }}/edit" hx-target="#todo-{{ todo.id }}" hx-swap="outerHTML">
+    <input type="text" name="title" value="{{ todo.title }}" required>
+    <div class="actions">
+      <button type="submit">Сохранить</button>
+      <button class="secondary" hx-get="/todos/{{ todo.id }}" hx-target="#todo-{{ todo.id }}" hx-swap="outerHTML" type="button">Отмена</button>
+    </div>
+  </form>
+</li> 

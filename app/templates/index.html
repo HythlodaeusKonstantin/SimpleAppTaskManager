@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Список задач{% endblock %}
+{% block content %}
+<h1>Список задач</h1>
+<form hx-post="/todos" hx-target="#todo-list" hx-swap="beforeend" class="grid">
+  <input type="text" name="title" placeholder="Новая задача" aria-label="Новая задача" required>
+  <button type="submit">Добавить</button>
+</form>
+
+<ul id="todo-list" class="todo-list">
+  {% for todo in todos %}
+    {% include "partials/todo_item.html" %}
+  {% endfor %}
+</ul>
+{% endblock %} 
